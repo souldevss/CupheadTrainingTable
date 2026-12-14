@@ -4,7 +4,6 @@ const LANG_KEY = "cuphead-training-lang";
 
 const TRANSLATIONS = {
     "en": {
-        // Navigation
         "nav.enter-times": "Enter Times",
         "nav.training": "Training",
         "browser.import-history": "Import training history",
@@ -26,32 +25,26 @@ const TRANSLATIONS = {
         "ui.training-table-title": "Speedrunning training table",
         "ui.switch-to-english": "Switch to English",
         "ui.switch-to-portuguese": "Switch to Portuguese",
-
-        // Bigtitle alt text
         "bigtitle.alt": "Cuphead Training App",
-
-        // Page title
         "page.title": "Cuphead Training App",
         "page.title.info": "Cuphead Training App — Info",
         "page.title.backups": "Cuphead Training App — Backups",
         "page.title.attempts": "Cuphead Training App — Attempt Log",
-
-        // Info page
         "info.what-title": "What the fork is this website",
         "info.what-text": "This is a personal practice tracker for speedruns. Enter your best times for each level or split, see your rank, and track your progress.",
         "info.ranks-title": "Ranks",
         "info.ranks-intro": "Each level has 19 thresholds, from fastest to slowest:",
         "info.ranks-text": "Rank thresholds are based on the configured WR and F rank times for each level or split.",
-        "info.distribution-title": "Distribution Curve",
-        "info.distribution-text": "Each rank threshold is computed as:",
+        "info.distribution-title": "Rank curve",
+        "info.distribution-text": "Rank targets use this formula:",
         "info.distribution.formula-wr": "WR time (rank 0)",
         "info.distribution.formula-f": "F rank time (rank 18)",
         "info.distribution.formula-i": "rank index (0–18)",
         "info.distribution.formula-exp": "time distribution exponent",
-        "info.distribution.explain-i": "where <strong>i</strong> is the rank index (0&thinsp;=&thinsp;WR, 18&thinsp;=&thinsp;F). The exponent controls how the 19 thresholds are spread between WR and F:",
-        "info.distribution.linear-desc": "<strong>= 1.0 (linear)</strong> — equal gap between every consecutive rank.",
-        "info.distribution.power-desc": "<strong>&gt; 1.0 (used here: 1.35)</strong> — thresholds cluster near WR; gaps grow toward F. Improving from F to D is easier than from S to WR.",
-        "info.distribution.graph-desc": "The graph below shows how the curve maps rank index to the fraction of the WR&rarr;F range used for each threshold. Tick marks on the axis show where each rank falls.",
+        "info.distribution.explain-i": "The rank index i is 0 for WR and 18 for F.",
+        "info.distribution.linear-desc": "An exponent of 1 gives equal time gaps between ranks.",
+        "info.distribution.power-desc": "The app uses 1.35. Gaps are smaller near WR and larger near F.",
+        "info.distribution.graph-desc": "The gray line shows equal gaps. The colored curve shows the targets used by the app.",
         "info.distribution.graph-near-wr": "near WR",
         "info.distribution.graph-near-f": "near F",
         "info.distribution.graph-linear": "linear",
@@ -63,21 +56,15 @@ const TRANSLATIONS = {
         "info.backup-description-end": "Importing adds run history and skips records that are already present.",
         "info.export-all": "Export all data",
         "info.import-backup": "Import backup",
-
-        // Table tooltips
         "tooltip.residual": "Residuals are the time spent outside from levels, like walking in the map, scorecards, cutscenes etc.",
         "tooltip.sob": "Sum of all the best times + Residual",
-
-        // Table headers
         "header.islands": "Islands",
         "header.levels": "Levels",
         "header.residual": "Residual",
-        "header.sob": "Sob",
+        "header.sob": "Sum of best",
         "header.average-rank": "Average Rank",
         "header.total": "Total",
-        "header.isle-times": "Total Times",
-
-        // Personal page
+        "header.isle-times": "Total times",
         "personal.placeholder-title": "Coming Soon",
         "personal.placeholder-desc": "This category is not yet supported.",
         "personal.placeholder.section": "Section",
@@ -85,7 +72,7 @@ const TRANSLATIONS = {
         "personal.placeholder.times": "Times",
         "personal.placeholder.label": "Placeholder",
         "personal.placeholder.coming": "Coming soon",
-        "personal.rank-distribution": "Rank Distribution",
+        "personal.rank-distribution": "Rank distribution",
         "personal.times-count": "times",
         "personal.best": "Best",
         "personal.most": "Most",
@@ -278,10 +265,9 @@ const TRANSLATIONS = {
         "autolog.deaths-label": "Total deaths",
         "result.clear": "Clear",
         "result.fail": "Fail",
-        "result.death": "Death",
+        "result.death": "Death"
     },
     "pt-BR": {
-        // Navigation
         "nav.enter-times": "Inserir Tempos",
         "nav.training": "Treino",
         "browser.import-history": "Importar histórico de treino",
@@ -303,32 +289,26 @@ const TRANSLATIONS = {
         "ui.training-table-title": "Tabela de treino de speedrun",
         "ui.switch-to-english": "Mudar para inglês",
         "ui.switch-to-portuguese": "Mudar para português",
-
-        // Bigtitle alt text
         "bigtitle.alt": "App de treino de Cuphead",
-
-        // Page title
         "page.title": "App de treino de Cuphead",
         "page.title.info": "App de treino de Cuphead — Informações",
         "page.title.backups": "App de treino de Cuphead — Cópias de segurança",
         "page.title.attempts": "App de treino de Cuphead — Registro de tentativas",
-
-        // Info page
         "info.what-title": "Que resenha é essa",
         "info.what-text": "Esta é uma ferramenta pessoal para praticar speedruns. Registre seus melhores tempos por fase ou trecho, veja seu rank e acompanhe seu progresso.",
         "info.ranks-title": "Ranks",
         "info.ranks-intro": "Cada nível tem 19 limiares, do mais rápido ao mais lento:",
         "info.ranks-text": "Os limites de rank usam os tempos WR e F configurados para cada nível ou split.",
-        "info.distribution-title": "Curva de Distribuição",
-        "info.distribution-text": "Cada limiar de rank é calculado como:",
+        "info.distribution-title": "Curva de ranks",
+        "info.distribution-text": "As metas de rank usam esta fórmula:",
         "info.distribution.formula-wr": "tempo WR (rank 0)",
         "info.distribution.formula-f": "tempo rank F (rank 18)",
         "info.distribution.formula-i": "índice do rank (0–18)",
         "info.distribution.formula-exp": "expoente de distribuição de tempo",
-        "info.distribution.explain-i": "onde <strong>i</strong> é o índice do rank (0&thinsp;=&thinsp;WR, 18&thinsp;=&thinsp;F). O expoente controla como os 19 limiares são distribuídos entre WR e F:",
-        "info.distribution.linear-desc": "<strong>= 1.0 (linear)</strong> — mesmo intervalo entre cada rank consecutivo.",
-        "info.distribution.power-desc": "<strong>&gt; 1.0 (usado aqui: 1.35)</strong> — limiares se agrupam perto do WR; intervalos crescem em direção ao F. Melhorar de F para D é mais fácil que de S para WR.",
-        "info.distribution.graph-desc": "O gráfico abaixo mostra como a curva mapeia o índice do rank para a fração do intervalo WR&rarr;F usada em cada limiar. As marcas no eixo mostram onde cada rank se encontra.",
+        "info.distribution.explain-i": "O índice i é 0 para WR e 18 para F.",
+        "info.distribution.linear-desc": "O expoente 1 produz intervalos de tempo iguais entre ranks.",
+        "info.distribution.power-desc": "O app usa 1,35. Os intervalos são menores perto de WR e maiores perto de F.",
+        "info.distribution.graph-desc": "A linha cinza mostra intervalos iguais. A curva colorida mostra as metas usadas pelo app.",
         "info.distribution.graph-near-wr": "perto do WR",
         "info.distribution.graph-near-f": "perto do F",
         "info.distribution.graph-linear": "linear",
@@ -340,12 +320,8 @@ const TRANSLATIONS = {
         "info.backup-description-end": "A importação adiciona o histórico de partidas e ignora registros que já existem.",
         "info.export-all": "Exportar todos os dados",
         "info.import-backup": "Importar backup",
-
-        // Table tooltips
         "tooltip.residual": "O tempo residual é gasto fora das fases, como ao andar pelo mapa, ver placares e assistir a cenas.",
         "tooltip.sob": "Soma de todos os melhores tempos + Residual",
-
-        // Table headers
         "header.islands": "Ilhas",
         "header.levels": "Níveis",
         "header.residual": "Residual",
@@ -353,8 +329,6 @@ const TRANSLATIONS = {
         "header.average-rank": "Rank médio",
         "header.total": "Total",
         "header.isle-times": "Tempos totais",
-
-        // Personal page
         "personal.placeholder-title": "Em Breve",
         "personal.placeholder-desc": "Esta categoria ainda não é suportada.",
         "personal.placeholder.section": "Seção",
@@ -555,7 +529,7 @@ const TRANSLATIONS = {
         "autolog.deaths-label": "Total de mortes",
         "result.clear": "Vitória",
         "result.fail": "Derrota",
-        "result.death": "Morte",
+        "result.death": "Morte"
     }
 };
 
@@ -644,7 +618,9 @@ const cupheadNamesPtBr = {
     "The Howling Aces": "Os Uivos do Vento",
     "Esther Winchester": "Maria Muunita",
     "Moonshine Mob": "Gangue da Marvada",
-    "Chef Saltbaker": "Chef Pitadinha"
+    "Chef Saltbaker": "Chef Pitadinha",
+    "Sob": "Soma dos melhores",
+    "Total": "Total"
 };
 
 function cupheadDisplayName(name)
@@ -723,6 +699,8 @@ function applyLanguage(lang)
 
     if (typeof window.refreshAutologLanguage === "function") window.refreshAutologLanguage();
     if (typeof window.refreshHostLanguage === "function") window.refreshHostLanguage();
+
+    if (typeof renderCategoryControls === "function" && typeof activeCategory !== "undefined" && activeCategory) renderCategoryControls();
 
     // Re-render table on time table page
     if (typeof activeCategory !== "undefined" && activeCategory && document.body.dataset.page === "time-table" && typeof renderTimeTablePage === "function") {

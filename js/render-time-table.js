@@ -11,6 +11,8 @@ function renderTimeTablePage()
     }
 
     const hasIslands = activeGame === "cuphead";
+    const personalTimes = getStoredPersonalTimes();
+    let levelIndex = 0;
     let html = `
 <table class="reference-table">
 <colgroup>${hasIslands ? '<col class="reference-isle">' : ''}<col class="reference-boss"><col span="${ranks.length}"></colgroup>
@@ -33,6 +35,8 @@ function renderTimeTablePage()
             });
         }
 
+        const personal = parseTime(personalTimes["personal-time-" + levelIndex++] || "");
+        const currentRank = personal === null ? null : getRankIndexForTime(personal, boss.times);
         html += "<tr>";
         if (island && index === 0) {
             html += `
@@ -41,11 +45,17 @@ function renderTimeTablePage()
             </td>`;
         }
 
-        html += createBossCellMarkup(boss);
+        const badge = currentRank === null ? "" : "<span class=\"reference-rank-badge\">" + ranks[currentRank] + "</span>";
+        html += createBossCellMarkup(boss).replace("</span>", "</span>" + badge);
         boss.times.forEach((time, rankIndex) =>
         {
             const style = getRankStyle(rankIndex);
             const fontWeight = style.fontWeight || "inherit";
+            if (rankIndex === currentRank) {
+                const text = "<span class=\"reference-current-time\">" + formatTime(time) + "</span>";
+                html += "<td class=\"rank-col rank-" + rankIndex + "\" style=\"background:" + style.background + ";color:" + style.color + "\">" + (rankIndex === 0 && boss.wrUrl ? "<a class=\"wr-link\" href=\"" + escapeAttribute(boss.wrUrl) + "\" target=\"_blank\" rel=\"noopener\">" + text + "</a>" : text) + "</td>";
+                return;
+            }
             if (rankIndex === 0 && boss.wrUrl) {
                 html += `
             <td class="rank-col rank-0" style="background: ${style.background}; color: ${style.color}; font-weight: ${fontWeight};">
@@ -124,25 +134,6 @@ function renderTimeTableTotals()
     </tr>
     `;
     }
-
-    const residualStyle = totalsRowsStyles.find(r => r.name === "Residual") || { background: "#333", color: "#fff" };
-    const residualArray = getResidualRankTimes();
-
-    totalsHtml += `
-<tr data-tooltip="${escapeAttribute(t("tooltip.residual"))}">
-    <td class="island sticky-col-1" style="background: ${residualStyle.background}; color: ${residualStyle.color};">${t("header.residual")}</td>
-    ${residualArray.map((value, rankIndex) =>
-        {
-            const style = getRankStyle(rankIndex);
-            return `
-            <td class="rank-${rankIndex}" style="background: ${style.background}; color: ${style.color}; font-weight: ${style.fontWeight || "inherit"};">
-                ${formatTime(value)}
-            </td>
-            `;
-        }
-    ).join("")}
-</tr>
-`;
 
     const sobStyle = totalsRowsStyles.find(r => r.name === "Sob") || { background: "#333", color: "#fff" };
 

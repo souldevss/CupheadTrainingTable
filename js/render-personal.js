@@ -147,7 +147,7 @@ function renderPersonalTotals()
 <tbody>
 `;
 
-    totalsData.forEach(row =>
+    totalsData.filter(row => row.name !== "Residual").forEach(row =>
     {
         const rowStyle = totalsRowsStyles.find(r => r.name === row.name) || { background: "#333", color: "#fff" };
         const rankIndex = row.total === null ? null : getRankIndexForTime(row.total, row.thresholds);

@@ -2,7 +2,7 @@
 
 function initializeApp()
 {
-    if (activeGame === "cuphead") updateReferenceTimes();
+
     renderCategoryControls();
     generateAllLevelTimes();
     renderActivePage();

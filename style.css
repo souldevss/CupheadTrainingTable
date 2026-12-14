@@ -1473,3 +1473,12 @@ body[data-game="cuphead"]::before {
 @media(prefers-reduced-motion:reduce) { body[data-game="cuphead"]::before { animation:none; } }
 body[data-game="cuphead"] .rank-chart { background:var(--panel-bg); border-color:var(--panel-border); }
 body[data-game="cuphead"] .data-control-btn { background:var(--panel-bg-deep); border-color:var(--panel-border); }
+
+/* Category colors shared with the desktop app. */
+.category-tab[data-category-id="1-1"] { background: #9370db; color: white; }
+.category-tab[data-category-id="legacy"] { background: #20b2aa; color: #173c30; }
+.category-tab[data-category-id="DLC"] { background: #9fe2bf; color: #173c30; }
+.category-tab.is-active { outline: 2px solid white; outline-offset: -2px; }
+
+.reference-rank-badge { margin-left:auto; padding:2px 6px; border:1px solid currentColor; font-size:.8em; }
+.reference-current-time { background:#221b30; color:white; border-radius:20px; padding:3px 8px; white-space:nowrap; }

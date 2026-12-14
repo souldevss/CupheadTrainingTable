@@ -60,6 +60,7 @@ function getResidualRankTimes()
     }
 
     if (residual && typeof residual === "object" && !Array.isArray(residual)) {
+        if (Array.isArray(residual.times)) return residual.times;
         const { fRankTime, wrTime } = residual;
         if (Number.isFinite(wrTime) && Number.isFinite(fRankTime)) {
             return generateRankTimes(fRankTime, { wrTime });
