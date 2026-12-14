@@ -151,7 +151,7 @@ function renderPersonalTotals()
     {
         const rowStyle = totalsRowsStyles.find(r => r.name === row.name) || { background: "#333", color: "#fff" };
         const rankIndex = row.total === null ? null : getRankIndexForTime(row.total, row.thresholds);
-        const rankStyle = getInterpolatedRankStyle(row.total, row.thresholds);
+        const rankStyle = getPersonalRankStyle(rankIndex);
 
         let tooltipAttr = "";
         if (row.name === "Residual") {
@@ -216,251 +216,29 @@ function renderPersonalTotals()
 function renderRankChart()
 {
     if (!rankChart) return;
-
-    const currentTable = document.getElementById("table");
-    if (!currentTable) return;
-
-    const distribution = getPersonalRankDistribution();
-    const displayRanks = distribution.filter(item => item.count > 0);
-    const filledCount = displayRanks.reduce((sum, item) => sum + item.count, 0);
-    const totalCount = getTotalLevelCount();
-    const topRank = displayRanks[0] || null;
-    const mostCommonRank = displayRanks.reduce((best, item) =>
-        !best || item.count > best.count ? item : best,
-        null
-    );
-
-    const formatRankLabel = rank => {
-        if (!rank) return t("personal.unknown-rank");
-        const normalized = rank.trim();
-        if (normalized.length === 0) return t("personal.unknown-rank");
-        return normalized.endsWith("Rank") || normalized.endsWith("rank")
-            ? normalized
-            : `${normalized}${t("personal.rank-suffix")}`;
-    };
-
-    const segmentsHtml = filledCount === 0
-        ? `<div class="rank-chart-empty-segment"></div>`
-        : displayRanks.map(item =>
-        {
-            const percent = (item.count / filledCount) * 100;
-            return `
-            <span
-                class="rank-chart-segment"
-                title="${formatRankLabel(item.rank)}: ${item.count}"
-                style="width: ${percent}%; background: ${item.style.background};"
-            ></span>
-            `;
-        }).join("");
-
-    const rowsHtml = filledCount === 0
-        ? `<div class="rank-chart-empty">${t("personal.no-times")}</div>`
-        : displayRanks.map(item =>
-        {
-            const percent = Math.round((item.count / filledCount) * 100);
-            return `
-            <div class="rank-chart-row" title="${formatRankLabel(item.rank)}: ${item.count}">
-                <span class="rank-chart-badge" style="background: ${item.style.background}; color: ${item.style.color}; font-weight: ${item.style.fontWeight || "inherit"};">${item.rank}</span>
-                <div class="rank-chart-track">
-                    <span style="width: ${percent}%; background: ${item.style.background};"></span>
-                </div>
-                <span class="rank-chart-count">${item.count}</span>
-            </div>
-            `;
-        }).join("");
-
-    const pieChartSegments = filledCount === 0
-        ? "repeating-linear-gradient(135deg, #2b2254 0 8px, #11092c 8px 16px)"
-        : displayRanks.map((item, index) =>
-        {
-            const start = index === 0 ? 0 : displayRanks.slice(0, index).reduce((sum, previous) => sum + (previous.count / filledCount) * 100, 0);
-            const end = start + (item.count / filledCount) * 100;
-            const adjustedStart = Math.max(0, start - 0.1);
-            const adjustedEnd = Math.min(100, end + 0.1);
-            return `${item.style.background} ${adjustedStart.toFixed(2)}% ${adjustedEnd.toFixed(2)}%`;
-        }).join(", ");
-
-    const pieChartStyle = `background: ${filledCount === 0 ? "transparent" : `conic-gradient(${pieChartSegments})`};`;
-
-    rankChart.innerHTML = `
-    <div class="rank-chart-header">
-        <div>
-            <h2>${t("personal.rank-distribution")}</h2>
-            <span>${filledCount}/${totalCount} ${t("personal.times-count")}</span>
-        </div>
-    </div>
-    <div class="rank-chart-stack">${segmentsHtml}</div>
-    <div class="rank-chart-stats">
-        <div>
-            <span>${t("personal.best")}</span>
-            <strong>${topRank ? topRank.rank : "-"}</strong>
-        </div>
-        <div>
-            <span>${t("personal.most")}</span>
-            <strong>${mostCommonRank ? mostCommonRank.rank : "-"}</strong>
-        </div>
-    </div>
-    <div class="rank-chart-list">
-        ${rowsHtml}
-    </div>
-    `;
-
-if (rankChartPie) {
-    rankChartPie.innerHTML = filledCount === 0
-        ? ""
-        : `
-        <div class="rank-chart-pie-wrapper">
-            <div class="rank-chart-pie" style="${pieChartStyle}">
-                <div class="rank-chart-pie-highlight"></div>
-            </div>
-            <div class="rank-chart-tooltip"></div>
-        </div>
-        `;
-
-    if (filledCount > 0) {
-        const pie = rankChartPie.querySelector(".rank-chart-pie");
-        const highlight = rankChartPie.querySelector(".rank-chart-pie-highlight");
-        const tooltip = rankChartPie.querySelector(".rank-chart-tooltip");
-
-        const slices = [];
-        let currentAngle = 0;
-        let currentSliceIndex = -1;
-        let cachedTooltipWidth = 0;
-
-        displayRanks.forEach(item => {
-            const sliceAngle = (item.count / filledCount) * 360;
-
-            slices.push({
-                start: currentAngle,
-                end: currentAngle + sliceAngle,
-                rank: formatRankLabel(item.rank),
-                rankIndex: item.rankIndex,
-                percent: Math.round((item.count / filledCount) * 100),
-                color: item.style.background
-            });
-
-            currentAngle += sliceAngle;
-        });
-
-        highlight.style.position = "absolute";
-        highlight.style.top = "0";
-        highlight.style.left = "0";
-        highlight.style.width = "100%";
-        highlight.style.height = "100%";
-        highlight.style.borderRadius = "50%";
-        highlight.style.opacity = "0";
-        highlight.style.transition = "opacity 0.2s ease, filter 0.2s ease, background 0.2s ease, transform 0.2s ease";
-        highlight.style.pointerEvents = "none";
-
-        pie.addEventListener("mouseenter", () => {
-            pie.style.transition = "transform 0.2s ease, filter 0.2s ease";
-        });
-
-        pie.addEventListener("mousemove", e => {
-            const rect = pie.getBoundingClientRect();
-
-            const centerX = rect.left + rect.width / 2;
-            const centerY = rect.top + rect.height / 2;
-
-            const dx = e.clientX - centerX;
-            const dy = e.clientY - centerY;
-
-            const distance = Math.sqrt(dx * dx + dy * dy);
-
-            if (distance > rect.width / 2) {
-                tooltip.style.opacity = "0";
-                return;
-            }
-
-            let angle = Math.atan2(dy, dx) * (180 / Math.PI);
-            angle = (angle + 90 + 360) % 360;
-
-            const slice = slices.find(
-                s => angle >= s.start && angle < s.end
-            );
-
-            if (!slice) {
-                tooltip.style.opacity = "0";
-                highlight.style.opacity = "0";
-                highlight.style.transform = "scale(1)";
-                currentSliceIndex = -1;
-                cachedTooltipWidth = 0;
-                return;
-            }
-
-            const sliceIndex = slices.indexOf(slice);
-
-            if (sliceIndex !== currentSliceIndex) {
-                currentSliceIndex = sliceIndex;
-
-                const brightness = getBrightness(slice.color);
-                const tooltipBg = brightness > 128 ? "rgba(0, 0, 0, 0.85)" : "rgba(255, 255, 255, 0.85)";
-                const tooltipColor = brightness > 128 ? "#fff" : "#000";
-
-                const entries = getPersonalTimeEntries();
-                const matchingLevels = entries.filter(entry => {
-                    if (entry.seconds === null) return false;
-                    const rankIndex = getRankIndexForTime(entry.seconds, entry.level.times);
-                    return rankIndex === slice.rankIndex;
-                });
-
-                const iconsHtml = matchingLevels.length > 0
-                    ? matchingLevels.map(entry => {
-                        const icon = entry.level.icon;
-                        return icon ? `<img src="${icon}" class="tooltip-boss-icon" alt="">` : "";
-                    }).join("")
-                    : "";
-
-                tooltip.innerHTML = `
-                    <span style="color:${slice.color}">
-                        ${slice.rank}
-                    </span>
-                    • ${slice.percent}%
-                    <div class="tooltip-icons">${iconsHtml}</div>
-                `;
-
-                tooltip.style.background = tooltipBg;
-                tooltip.style.color = tooltipColor;
-                tooltip.style.width = "auto";
-                tooltip.style.maxWidth = "calc(100vw - 40px)";
-                tooltip.style.opacity = "0.9";
-
-                const tooltipRect = tooltip.getBoundingClientRect();
-                cachedTooltipWidth = tooltipRect.width;
-                tooltip.style.width = `${cachedTooltipWidth}px`;
-                tooltip.style.maxWidth = `${cachedTooltipWidth}px`;
-
-                const highlightGradient = `conic-gradient(
-                    transparent 0deg ${slice.start}deg,
-                    ${slice.color} ${slice.start}deg ${slice.end}deg,
-                    transparent ${slice.end}deg 360deg
-                )`;
-                highlight.style.background = highlightGradient;
-                highlight.style.opacity = "1";
-                highlight.style.filter = "brightness(1.1)";
-                highlight.style.transform = "scale(1.05)";
-            }
-
-            tooltip.style.opacity = "1";
-
-            tooltip.style.left = `${e.clientX}px`;
-            tooltip.style.top = `${e.clientY}px`;
-            tooltip.style.transform = `translate(-${cachedTooltipWidth + 12}px, 12px)`;
-        });
-
-        pie.addEventListener("mouseleave", () => {
-            tooltip.style.opacity = "0";
-            highlight.style.opacity = "0";
-            highlight.style.transform = "scale(1)";
-            currentSliceIndex = -1;
-        });
-    }
+    const entries = getPersonalTimeEntries().filter(e => e.seconds !== null);
+    const groups = ranks.map((rank, index) => ({
+        rank, style: getRankStyle(index),
+        bosses: entries.filter(e => getRankIndexForTime(e.seconds,e.level.times) === index)
+    })).filter(g => g.bosses.length);
+    rankChart.innerHTML = '<div class="rank-chart-header"><h2>' + t("personal.rank-distribution") +
+        '</h2><span>' + entries.length + ' / ' + getTotalLevelCount() + '</span></div>' +
+        (groups.length ? groups.map(group => '<div class="rank-chart-row"><span class="rank-chart-badge" style="background:' +
+            group.style.background + ';color:' + group.style.color + '">' + group.rank + '</span><span>' +
+            group.bosses.length + '</span><div class="rank-chart-bosses">' +
+            group.bosses.map(e => '<img src="' + escapeAttribute(e.level.icon) + '" alt="' +
+                escapeAttribute(cupheadDisplayName(e.level.name)) + '" title="' + escapeAttribute(cupheadDisplayName(e.level.name)) + '">').join('') +
+            '</div></div>').join('') : '<div class="rank-chart-empty">' + t("personal.no-times") + '</div>');
+    if (!rankChartPie) return;
+    let end = 0;
+    const slices = groups.map(group => {
+        const start = end;
+        end += group.bosses.length / entries.length * 100;
+        return group.style.background + ' ' + start + '% ' + end + '%';
+    });
+    rankChartPie.innerHTML = groups.length ? '<div class="rank-chart-pie" role="img" aria-label="' +
+        escapeAttribute(t("personal.rank-distribution")) + '" style="background:conic-gradient(' + slices.join(',') + ')"></div>' : '';
 }
-}
-
-/**
- * Renders a placeholder table for categories without data
- */
 function renderPlaceholderTable()
 {
     table.innerHTML = `

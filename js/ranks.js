@@ -14,7 +14,7 @@ function getRankIndexForTime(seconds, thresholds)
 
 function getRankStyle(rankIndex)
 {
-    return ranksStyles[rankIndex] || { background: "transparent", color: "#ffffff" };
+    return ranksStyles[rankIndex] || { background: "transparent", color: "var(--ink)" };
 }
 
 /**
@@ -26,8 +26,8 @@ function getPersonalRankStyle(rankIndex)
 {
     if (rankIndex === null) {
         return {
-            background: "#11092c",
-            color: "#ffffff"
+            background: "var(--panel-bg-deep)",
+            color: "var(--ink)"
         };
     }
 
@@ -90,8 +90,8 @@ function getInterpolatedRankStyle(seconds, thresholds)
 {
     if (seconds === null) {
         return {
-            background: "#11092c",
-            color: "#ffffff"
+            background: "var(--panel-bg-deep)",
+            color: "var(--ink)"
         };
     }
 
@@ -160,7 +160,7 @@ function syncPersonalRank(input)
 
     const style = seconds === null
         ? getPersonalRankStyle(null)
-        : getInterpolatedRankStyle(seconds, level.times);
+        : getRankStyle(getRankIndexForTime(seconds, level.times));
 
     const rankIndex = seconds === null ? null : getRankIndexForTime(seconds, level.times);
 

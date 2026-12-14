@@ -162,11 +162,11 @@ const totalsRowsStyles = [
 ];
 
 const isleImages = new Map([
-    ["Inkwell Isle I", "ch-inkwell-isle-one.webp"],
-    ["Inkwell Isle 1", "ch-inkwell-isle-one.webp"],
-    ["Inkwell Isle II", "isle 2.jpg"],
-    ["Inkwell Isle III", "isle 3.png"],
-    ["Inkwell Hell", "hell.png"]
+    ["Inkwell Isle I", "isle-one.png"],
+    ["Inkwell Isle 1", "isle-one.png"],
+    ["Inkwell Isle II", "isle-two.jpg"],
+    ["Inkwell Isle III", "isle-three.jpg"],
+    ["Inkwell Hell", "hell.jpg"]
 ]);
 
 function isleArtworkStyle(name, tone) {
@@ -190,7 +190,7 @@ const speedrunCategories = [
         "levels": [
           {
             "name": "Forest Follies",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/runnguns/forestfollies.png",
+            "icon": "assets/boss-cards/forest-follies.png",
             "background": "#95BC7A",
             "color": "#000000",
             "wrTime": 32.63,
@@ -221,7 +221,7 @@ const speedrunCategories = [
           },
           {
             "name": "The Root Pack",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/therootpack.png",
+            "icon": "assets/boss-cards/the-root-pack.png",
             "background": "#DDA13A",
             "color": "#000000",
             "fRankTime": 43,
@@ -252,7 +252,7 @@ const speedrunCategories = [
           },
           {
             "name": "Ribby & Croaks",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/ribbyandcroaks.png",
+            "icon": "assets/boss-cards/ribby-croaks.png",
             "background": "#8A8600",
             "color": "#FFFFFF",
             "fRankTime": 68,
@@ -283,7 +283,7 @@ const speedrunCategories = [
           },
           {
             "name": "Goopy Le Grande",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/goopylegrande.png",
+            "icon": "assets/boss-cards/goopy-le-grande.png",
             "background": "#5A88D8",
             "color": "#000000",
             "fRankTime": 42,
@@ -314,7 +314,7 @@ const speedrunCategories = [
           },
           {
             "name": "Hilda Berg",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/hildaberg.png",
+            "icon": "assets/boss-cards/hilda-berg.png",
             "background": "#B12A2A",
             "color": "#FFD700",
             "fRankTime": 90,
@@ -345,7 +345,7 @@ const speedrunCategories = [
           },
           {
             "name": "Cagney Carnation",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/cagneycarnation.png",
+            "icon": "assets/boss-cards/cagney-carnation.png",
             "background": "#FFA500",
             "color": "#000000",
             "fRankTime": 65,
@@ -383,7 +383,7 @@ const speedrunCategories = [
         "levels": [
           {
             "name": "Baroness Von Bon Bon",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/baronessvonbonbon.png",
+            "icon": "assets/boss-cards/baroness-von-bon-bon.png",
             "background": "#F57AB3",
             "color": "#FFFFFF",
             "fRankTime": 70,
@@ -414,7 +414,7 @@ const speedrunCategories = [
           },
           {
             "name": "Wally Warbles",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/wallywarbles.png",
+            "icon": "assets/boss-cards/wally-warbles.png",
             "background": "#0000CC",
             "color": "#FFFFFF",
             "fRankTime": 75,
@@ -445,7 +445,7 @@ const speedrunCategories = [
           },
           {
             "name": "Djimmi The Great",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/djimmithegreat.png",
+            "icon": "assets/boss-cards/djimmi-the-great.png",
             "background": "#C85D5D",
             "color": "#4FFFD0",
             "fRankTime": 92,
@@ -476,7 +476,7 @@ const speedrunCategories = [
           },
           {
             "name": "Beppi The Clown",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/beppitheclown.png",
+            "icon": "assets/boss-cards/beppi-the-clown.png",
             "background": "#A61919",
             "color": "#FFFFFF",
             "fRankTime": 65,
@@ -507,7 +507,7 @@ const speedrunCategories = [
           },
           {
             "name": "Grim Matchstick",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/grimmatchstick.png",
+            "icon": "assets/boss-cards/grim-matchstick.png",
             "background": "#9ACD32",
             "color": "#000000",
             "fRankTime": 78,
@@ -545,7 +545,7 @@ const speedrunCategories = [
         "levels": [
           {
             "name": "Rumor Honeybottoms",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/rumorhoneybottoms.png",
+            "icon": "assets/boss-cards/rumor-honeybottoms.png",
             "background": "#F4C430",
             "color": "#000000",
             "fRankTime": 70,
@@ -576,7 +576,7 @@ const speedrunCategories = [
           },
           {
             "name": "Dr. Kahl's Robot",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/drkahlsrobot.png",
+            "icon": "assets/boss-cards/dr-kahl-s-robot.png",
             "background": "#B0B0B0",
             "color": "#000000",
             "fRankTime": 65,
@@ -607,7 +607,7 @@ const speedrunCategories = [
           },
           {
             "name": "Sally Stageplay",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/sallystageplay.png",
+            "icon": "assets/boss-cards/sally-stageplay.png",
             "background": "#2FB3B3",
             "color": "#000000",
             "fRankTime": 76,
@@ -638,7 +638,7 @@ const speedrunCategories = [
           },
           {
             "name": "Werner Werman",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/wernerwerman.png",
+            "icon": "assets/boss-cards/werner-werman.png",
             "background": "#A65628",
             "color": "#FFFFFF",
             "fRankTime": 65.5,
@@ -669,7 +669,7 @@ const speedrunCategories = [
           },
           {
             "name": "Captain Brineybeard",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/captainbrineybeard.png",
+            "icon": "assets/boss-cards/captain-brineybeard.png",
             "background": "#E11D48",
             "color": "#FFFFFF",
             "fRankTime": 66,
@@ -700,7 +700,7 @@ const speedrunCategories = [
           },
           {
             "name": "Cala Maria",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/calamaria.png",
+            "icon": "assets/boss-cards/cala-maria.png",
             "background": "#9AD0B3",
             "color": "#4A3B69",
             "fRankTime": 79,
@@ -731,7 +731,7 @@ const speedrunCategories = [
           },
           {
             "name": "Phantom Express",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/phantomexpress.png",
+            "icon": "assets/boss-cards/phantom-express.png",
             "background": "#9370DB",
             "color": "#FFFFFF",
             "fRankTime": 86,
@@ -769,7 +769,7 @@ const speedrunCategories = [
         "levels": [
           {
             "name": "King Dice",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/kingdice.png",
+            "icon": "assets/boss-cards/king-dice.png",
             "background": "#8A2BE2",
             "color": "#FFFFFF",
             "fRankTime": 142,
@@ -800,7 +800,7 @@ const speedrunCategories = [
           },
           {
             "name": "The Devil",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/thedevil.png",
+            "icon": "assets/boss-cards/the-devil.png",
             "background": "#000000",
             "color": "#FFCC00",
             "fRankTime": 87.5,
@@ -891,7 +891,7 @@ const speedrunCategories = [
         "levels": [
           {
             "name": "Forest Follies",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/runnguns/forestfollies.png",
+            "icon": "assets/boss-cards/forest-follies.png",
             "background": "#95BC7A",
             "color": "#000000",
             "fRankTime": 42,
@@ -919,7 +919,7 @@ const speedrunCategories = [
           },
           {
             "name": "The Root Pack",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/therootpack.png",
+            "icon": "assets/boss-cards/the-root-pack.png",
             "background": "#DDA13A",
             "color": "#000000",
             "fRankTime": 33,
@@ -950,7 +950,7 @@ const speedrunCategories = [
           },
           {
             "name": "Ribby & Croaks",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/ribbyandcroaks.png",
+            "icon": "assets/boss-cards/ribby-croaks.png",
             "background": "#8A8600",
             "color": "#FFFFFF",
             "fRankTime": 44,
@@ -981,7 +981,7 @@ const speedrunCategories = [
           },
           {
             "name": "Goopy Le Grande",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/goopylegrande.png",
+            "icon": "assets/boss-cards/goopy-le-grande.png",
             "background": "#5A88D8",
             "color": "#000000",
             "fRankTime": 22,
@@ -1012,7 +1012,7 @@ const speedrunCategories = [
           },
           {
             "name": "Hilda Berg",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/hildaberg.png",
+            "icon": "assets/boss-cards/hilda-berg.png",
             "background": "#B12A2A",
             "color": "#FFD700",
             "fRankTime": 80,
@@ -1043,7 +1043,7 @@ const speedrunCategories = [
           },
           {
             "name": "Cagney Carnation",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/cagneycarnation.png",
+            "icon": "assets/boss-cards/cagney-carnation.png",
             "background": "#FFA500",
             "color": "#000000",
             "fRankTime": 26,
@@ -1081,7 +1081,7 @@ const speedrunCategories = [
         "levels": [
           {
             "name": "Baroness Von Bon Bon",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/baronessvonbonbon.png",
+            "icon": "assets/boss-cards/baroness-von-bon-bon.png",
             "background": "#F57AB3",
             "color": "#FFFFFF",
             "fRankTime": 33,
@@ -1112,7 +1112,7 @@ const speedrunCategories = [
           },
           {
             "name": "Wally Warbles",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/wallywarbles.png",
+            "icon": "assets/boss-cards/wally-warbles.png",
             "background": "#0000CC",
             "color": "#FFFFFF",
             "fRankTime": 41,
@@ -1143,7 +1143,7 @@ const speedrunCategories = [
           },
           {
             "name": "Djimmi The Great",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/djimmithegreat.png",
+            "icon": "assets/boss-cards/djimmi-the-great.png",
             "background": "#C85D5D",
             "color": "#4FFFD0",
             "fRankTime": 60,
@@ -1174,7 +1174,7 @@ const speedrunCategories = [
           },
           {
             "name": "Beppi The Clown",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/beppitheclown.png",
+            "icon": "assets/boss-cards/beppi-the-clown.png",
             "background": "#A61919",
             "color": "#FFFFFF",
             "fRankTime": 34,
@@ -1205,7 +1205,7 @@ const speedrunCategories = [
           },
           {
             "name": "Grim Matchstick",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/grimmatchstick.png",
+            "icon": "assets/boss-cards/grim-matchstick.png",
             "background": "#9ACD32",
             "color": "#000000",
             "fRankTime": 35,
@@ -1243,7 +1243,7 @@ const speedrunCategories = [
         "levels": [
           {
             "name": "Rumor Honeybottoms",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/rumorhoneybottoms.png",
+            "icon": "assets/boss-cards/rumor-honeybottoms.png",
             "background": "#F4C430",
             "color": "#000000",
             "fRankTime": 37,
@@ -1274,7 +1274,7 @@ const speedrunCategories = [
           },
           {
             "name": "Dr. Kahl's Robot",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/drkahlsrobot.png",
+            "icon": "assets/boss-cards/dr-kahl-s-robot.png",
             "background": "#B0B0B0",
             "color": "#000000",
             "fRankTime": 20,
@@ -1305,7 +1305,7 @@ const speedrunCategories = [
           },
           {
             "name": "Sally Stageplay",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/sallystageplay.png",
+            "icon": "assets/boss-cards/sally-stageplay.png",
             "background": "#2FB3B3",
             "color": "#000000",
             "fRankTime": 41,
@@ -1336,7 +1336,7 @@ const speedrunCategories = [
           },
           {
             "name": "Werner Werman",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/wernerwerman.png",
+            "icon": "assets/boss-cards/werner-werman.png",
             "background": "#A65628",
             "color": "#FFFFFF",
             "fRankTime": 36,
@@ -1367,7 +1367,7 @@ const speedrunCategories = [
           },
           {
             "name": "Captain Brineybeard",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/captainbrineybeard.png",
+            "icon": "assets/boss-cards/captain-brineybeard.png",
             "background": "#E11D48",
             "color": "#FFFFFF",
             "fRankTime": 36,
@@ -1398,7 +1398,7 @@ const speedrunCategories = [
           },
           {
             "name": "Cala Maria",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/calamaria.png",
+            "icon": "assets/boss-cards/cala-maria.png",
             "background": "#9AD0B3",
             "color": "#4A3B69",
             "fRankTime": 45,
@@ -1429,7 +1429,7 @@ const speedrunCategories = [
           },
           {
             "name": "Phantom Express",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/phantomexpress.png",
+            "icon": "assets/boss-cards/phantom-express.png",
             "background": "#9370DB",
             "color": "#FFFFFF",
             "fRankTime": 58,
@@ -1467,7 +1467,7 @@ const speedrunCategories = [
         "levels": [
           {
             "name": "King Dice",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/kingdice.png",
+            "icon": "assets/boss-cards/king-dice.png",
             "background": "#8A2BE2",
             "color": "#FFFFFF",
             "fRankTime": 100,
@@ -1498,7 +1498,7 @@ const speedrunCategories = [
           },
           {
             "name": "The Devil",
-            "icon": "https://myekul.com/shared-assets/cuphead/images/thedevil.png",
+            "icon": "assets/boss-cards/the-devil.png",
             "background": "#000000",
             "color": "#FFCC00",
             "fRankTime": 50,
@@ -1584,7 +1584,7 @@ const speedrunCategories = [
       {
         "id": "lobber",
         "label": "Lobber",
-        "icon": "https://myekul.com/shared-assets/cuphead/images/inventory/weapon/lobber.png",
+        "icon": "assets/icons/lobber.png",
         "islands": [
           {
             "name": "Inkwell Isle 1",
@@ -1593,7 +1593,7 @@ const speedrunCategories = [
             "levels": [
               {
                 "name": "Forest Follies",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/runnguns/forestfollies.png",
+                "icon": "assets/boss-cards/forest-follies.png",
                 "background": "#95BC7A",
                 "color": "#000000",
                 "wrTime": 33.27,
@@ -1627,7 +1627,7 @@ const speedrunCategories = [
                 "wrTime": 47.26,
                 "wrUrl": "https://youtu.be/ro73lUU8jjQ",
                 "wrPlayer": "ExclamationMarkYT",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/other/mausoleum.png",
+                "icon": "assets/boss-cards/mausoleum.png",
                 "background": "#6b5f8f",
                 "color": "#ffffff",
                 "fRankTime": 51,
@@ -1662,7 +1662,7 @@ const speedrunCategories = [
             "levels": [
               {
                 "name": "Glumstone The Giant",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/glumstonethegiant.png",
+                "icon": "assets/boss-cards/glumstone-the-giant.png",
                 "background": "#DEB887",
                 "color": "#000000",
                 "fRankTime": 60,
@@ -1693,7 +1693,7 @@ const speedrunCategories = [
               },
               {
                 "name": "Mortimer Freeze",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/mortimerfreeze.png",
+                "icon": "assets/boss-cards/mortimer-freeze.png",
                 "background": "#9400D3",
                 "color": "#00ced1",
                 "fRankTime": 60,
@@ -1724,7 +1724,7 @@ const speedrunCategories = [
               },
               {
                 "name": "The Howling Aces",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/thehowlingaces.png",
+                "icon": "assets/boss-cards/the-howling-aces.png",
                 "background": "#DAA520",
                 "color": "#dc143c",
                 "fRankTime": 65.05,
@@ -1755,7 +1755,7 @@ const speedrunCategories = [
               },
               {
                 "name": "Esther Winchester",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/estherwinchester.png",
+                "icon": "assets/boss-cards/esther-winchester.png",
                 "background": "#D2691E",
                 "color": "#ffcf10",
                 "fRankTime": 75,
@@ -1786,7 +1786,7 @@ const speedrunCategories = [
               },
               {
                 "name": "Moonshine Mob",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/moonshinemob.png",
+                "icon": "assets/boss-cards/moonshine-mob.png",
                 "background": "#008080",
                 "color": "#ffcf10",
                 "fRankTime": 58.08,
@@ -1817,7 +1817,7 @@ const speedrunCategories = [
               },
               {
                 "name": "Chef Saltbaker",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/chefsaltbaker.png",
+                "icon": "assets/boss-cards/chef-saltbaker.png",
                 "background": "#D3D3D3",
                 "color": "#000000",
                 "fRankTime": 105.02,
@@ -1899,7 +1899,7 @@ const speedrunCategories = [
       {
         "id": "charge",
         "label": "Charge",
-        "icon": "https://myekul.com/shared-assets/cuphead/images/inventory/weapon/charge.png",
+        "icon": "assets/icons/charge.png",
         "islands": [
           {
             "name": "Inkwell Isle 1",
@@ -1908,7 +1908,7 @@ const speedrunCategories = [
             "levels": [
               {
                 "name": "Forest Follies",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/runnguns/forestfollies.png",
+                "icon": "assets/boss-cards/forest-follies.png",
                 "background": "#95BC7A",
                 "color": "#000000",
                 "wrTime": 33.27,
@@ -1942,7 +1942,7 @@ const speedrunCategories = [
                 "wrTime": 47.26,
                 "wrUrl": "https://youtu.be/ro73lUU8jjQ",
                 "wrPlayer": "ExclamationMarkYT",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/other/mausoleum.png",
+                "icon": "assets/boss-cards/mausoleum.png",
                 "background": "#6b5f8f",
                 "color": "#ffffff",
                 "fRankTime": 51,
@@ -1977,7 +1977,7 @@ const speedrunCategories = [
             "levels": [
               {
                 "name": "Glumstone The Giant",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/glumstonethegiant.png",
+                "icon": "assets/boss-cards/glumstone-the-giant.png",
                 "background": "#DEB887",
                 "color": "#000000",
                 "fRankTime": 60,
@@ -2008,7 +2008,7 @@ const speedrunCategories = [
               },
               {
                 "name": "Mortimer Freeze",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/mortimerfreeze.png",
+                "icon": "assets/boss-cards/mortimer-freeze.png",
                 "background": "#9400D3",
                 "color": "#00ced1",
                 "fRankTime": 55,
@@ -2039,7 +2039,7 @@ const speedrunCategories = [
               },
               {
                 "name": "The Howling Aces",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/thehowlingaces.png",
+                "icon": "assets/boss-cards/the-howling-aces.png",
                 "background": "#DAA520",
                 "color": "#dc143c",
                 "fRankTime": 61,
@@ -2070,7 +2070,7 @@ const speedrunCategories = [
               },
               {
                 "name": "Esther Winchester",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/estherwinchester.png",
+                "icon": "assets/boss-cards/esther-winchester.png",
                 "background": "#D2691E",
                 "color": "#ffcf10",
                 "fRankTime": 75,
@@ -2101,7 +2101,7 @@ const speedrunCategories = [
               },
               {
                 "name": "Moonshine Mob",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/moonshinemob.png",
+                "icon": "assets/boss-cards/moonshine-mob.png",
                 "background": "#008080",
                 "color": "#ffcf10",
                 "fRankTime": 57,
@@ -2132,7 +2132,7 @@ const speedrunCategories = [
               },
               {
                 "name": "Chef Saltbaker",
-                "icon": "https://myekul.com/shared-assets/cuphead/images/chefsaltbaker.png",
+                "icon": "assets/boss-cards/chef-saltbaker.png",
                 "background": "#D3D3D3",
                 "color": "#000000",
                 "fRankTime": 90,

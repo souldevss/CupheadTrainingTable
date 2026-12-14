@@ -16,6 +16,9 @@
 
     const W   = canvas.width;
     const H   = canvas.height;
+    canvas.width = W * 2;
+    canvas.height = H * 2;
+    ctx.scale(2, 2);
     const PAD = { top: 28, right: 20, bottom: 48, left: 52 };
     const cw  = W - PAD.left - PAD.right;
     const ch  = H - PAD.top  - PAD.bottom;
@@ -26,6 +29,7 @@
 
     function redrawCurveGraph()
     {
+        const light = document.documentElement.dataset.theme === "light";
         // Clear canvas before redrawing
         ctx.clearRect(0, 0, W, H);
 
@@ -45,7 +49,7 @@
         }
 
         // ── linear reference (dashed) ────────────────────────────────────
-        ctx.strokeStyle = "rgba(200,200,200,0.30)";
+        ctx.strokeStyle = (light ? "#88719e" : "#ac96bf");
         ctx.lineWidth   = 1.5;
         ctx.setLineDash([6, 5]);
         ctx.beginPath();
@@ -56,13 +60,13 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        ctx.fillStyle = "rgba(200,200,200,0.45)";
+        ctx.fillStyle = (light ? "#59516e" : "#c4bacd");
         ctx.font      = "11px monospace";
         ctx.textAlign = "left";
         ctx.fillText("linear (exp=1)", gx(0.35) + 4, gy(0.35) - 7);
 
         // ── power curve (solid) ──────────────────────────────────────────
-        ctx.strokeStyle = "#f1c232";
+        ctx.strokeStyle = (light ? "#5936b8" : "#edc580");
         ctx.lineWidth   = 2.5;
         ctx.beginPath();
         for (let px = 0; px <= cw; px++) {
@@ -73,7 +77,7 @@
         }
         ctx.stroke();
 
-        ctx.fillStyle = "#f1c232";
+        ctx.fillStyle = (light ? "#5936b8" : "#edc580");
         ctx.font      = "bold 12px monospace";
         ctx.textAlign = "left";
         ctx.fillText(t("info.distribution.graph-curve"), gx(0.38) + 4, gy(Math.pow(0.38, EXP)) - 8);

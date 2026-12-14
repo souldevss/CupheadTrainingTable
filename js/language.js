@@ -533,6 +533,9 @@ const TRANSLATIONS = {
     }
 };
 
+Object.assign(TRANSLATIONS.en, {"ui.light-mode":"Use light mode","ui.dark-mode":"Use dark mode"});
+Object.assign(TRANSLATIONS["pt-BR"], {"ui.light-mode":"Usar modo claro","ui.dark-mode":"Usar modo escuro"});
+
 function getActiveLanguage()
 {
     const stored = localStorage.getItem(LANG_KEY);
@@ -625,6 +628,8 @@ const cupheadNamesPtBr = {
 
 function cupheadDisplayName(name)
 {
+    if (name === "Sob") return t("header.sob");
+    if (name === "Total") return t("header.total");
     return getActiveLanguage() === "pt-BR" && Object.hasOwn(cupheadNamesPtBr, name)
         ? cupheadNamesPtBr[name] : name;
 }
@@ -680,12 +685,12 @@ function applyLanguage(lang)
         const img = langBtn.querySelector("img");
         if (img) {
             if (lang === "pt-BR") {
-                img.src = "https://flagcdn.com/w40/us.png";
-                img.srcset = "https://flagcdn.com/w80/us.png 2x";
+                img.src = "assets/icons/us flag.png";
+                img.removeAttribute("srcset");
                 img.alt = t("ui.switch-to-english");
             } else {
-                img.src = "https://flagcdn.com/w40/br.png";
-                img.srcset = "https://flagcdn.com/w80/br.png 2x";
+                img.src = "assets/icons/br flag.png";
+                img.removeAttribute("srcset");
                 img.alt = t("ui.switch-to-portuguese");
             }
         }
